@@ -1,0 +1,164 @@
+<Window x:Class="Lab12_WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Генератор документів — Лаб. 12" Height="720" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Closed="Window_Closed">
+
+    <Window.Resources>
+        <Style x:Key="LabelStyle" TargetType="Label">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#333"/>
+        </Style>
+        <Style x:Key="TextBoxStyle" TargetType="TextBox">
+            <Setter Property="Padding" Value="4,3"/>
+            <Setter Property="Margin" Value="0,2,0,6"/>
+            <Setter Property="BorderBrush" Value="#AAAAAA"/>
+        </Style>
+        <Style x:Key="ButtonStyle" TargetType="Button">
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Background" Value="#0078D7"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT PANEL: Template list + preview -->
+        <DockPanel Grid.Column="0" Margin="0,0,10,0">
+            <TextBlock DockPanel.Dock="Top" Text="Доступні шаблони" FontSize="14"
+                       FontWeight="Bold" Margin="0,0,0,6"/>
+            <ListBox x:Name="lbTemplates" DockPanel.Dock="Top" Height="220"
+                     SelectionChanged="lbTemplates_SelectionChanged"
+                     BorderBrush="#AAA" BorderThickness="1"/>
+            <TextBlock DockPanel.Dock="Top" Text="Перегляд шаблону" FontSize="13"
+                       FontWeight="SemiBold" Margin="0,10,0,4"/>
+            <Border DockPanel.Dock="Top" BorderBrush="#AAA" BorderThickness="1"
+                    Height="200" Background="#F9F9F9">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="spPreview" Margin="8"/>
+                </ScrollViewer>
+            </Border>
+        </DockPanel>
+
+        <!-- RIGHT PANEL -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Template selection info -->
+            <Border Grid.Row="0" Background="#EEF5FF" CornerRadius="4"
+                    Padding="8" Margin="0,0,0,8">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Обраний шаблон: " FontWeight="Bold"/>
+                    <TextBlock x:Name="tbSelectedTemplate" Text="(не обрано)"
+                               Foreground="#0078D7"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Data entry -->
+            <GroupBox Grid.Row="1" Header="Дані документа" Padding="8"
+                      Margin="0,0,0,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="130"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="130"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <Label Grid.Row="0" Grid.Column="0" Content="Прізвище:" Style="{StaticResource LabelStyle}"/>
+                    <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtSname" Style="{StaticResource TextBoxStyle}"/>
+                    <Label Grid.Row="0" Grid.Column="2" Content="Ім'я:" Style="{StaticResource LabelStyle}"/>
+                    <TextBox Grid.Row="0" Grid.Column="3" x:Name="txtName" Style="{StaticResource TextBoxStyle}"/>
+
+                    <Label Grid.Row="1" Grid.Column="0" Content="Компанія:" Style="{StaticResource LabelStyle}"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtCompany" Style="{StaticResource TextBoxStyle}"/>
+                    <Label Grid.Row="1" Grid.Column="2" Content="Телефон:" Style="{StaticResource LabelStyle}"/>
+                    <TextBox Grid.Row="1" Grid.Column="3" x:Name="txtTel" Style="{StaticResource TextBoxStyle}"/>
+
+                    <Label Grid.Row="2" Grid.Column="0" Content="E-mail:" Style="{StaticResource LabelStyle}"/>
+                    <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtMail" Style="{StaticResource TextBoxStyle}"/>
+                    <Label Grid.Row="2" Grid.Column="2" Content="Посада:" Style="{StaticResource LabelStyle}"/>
+                    <TextBox Grid.Row="2" Grid.Column="3" x:Name="txtPosition" Style="{StaticResource TextBoxStyle}"/>
+                </Grid>
+            </GroupBox>
+
+            <!-- Search & Replace -->
+            <GroupBox Grid.Row="2" Header="Пошук і заміна в документі"
+                      Padding="8" Margin="0,0,0,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Grid.Column="0" Content="Знайти:" Style="{StaticResource LabelStyle}"/>
+                    <TextBox Grid.Column="1" x:Name="txtFind" Style="{StaticResource TextBoxStyle}"/>
+                    <Label Grid.Column="2" Content="Замінити:" Style="{StaticResource LabelStyle}"/>
+                    <TextBox Grid.Column="3" x:Name="txtReplace" Style="{StaticResource TextBoxStyle}"/>
+                    <Button Grid.Column="4" Content="Замінити" Style="{StaticResource ButtonStyle}"
+                            Click="btnFindReplace_Click"/>
+                    <Button Grid.Column="5" Content="Замінити все" Style="{StaticResource ButtonStyle}"
+                            Click="btnReplaceAll_Click"/>
+                </Grid>
+            </GroupBox>
+
+            <!-- Save path -->
+            <GroupBox Grid.Row="3" Header="Збереження документа" Padding="8">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" x:Name="txtSavePath"
+                                 Style="{StaticResource TextBoxStyle}"
+                                 Text="C:\Documents\output.docx"/>
+                        <Button Grid.Column="1" Content="Огляд…"
+                                Style="{StaticResource ButtonStyle}"
+                                Click="btnBrowseSave_Click"/>
+                    </Grid>
+                    <TextBlock Text="Вкажіть повний шлях для збереження готового документа (.docx)"
+                               Foreground="#666" FontSize="11" Margin="0,2"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Action buttons & status -->
+            <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,8,0,0">
+                <Button Content="▶  Створити документ" Style="{StaticResource ButtonStyle}"
+                        Click="btnCreate_Click" FontSize="14" Padding="16,8"/>
+                <Button Content="💾  Зберегти документ" Style="{StaticResource ButtonStyle}"
+                        Click="btnSave_Click" Background="#107C10"/>
+                <Button Content="🔍  Відкрити Word" Style="{StaticResource ButtonStyle}"
+                        Click="btnShow_Click" Background="#5C2D91"/>
+                <Button Content="✖  Закрити документ" Style="{StaticResource ButtonStyle}"
+                        Click="btnClose_Click" Background="#D83B01"/>
+                <TextBlock x:Name="tbStatus" VerticalAlignment="Center" Margin="12,0"
+                           Foreground="#444" FontStyle="Italic"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
